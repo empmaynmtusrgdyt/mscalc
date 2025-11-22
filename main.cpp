@@ -4,6 +4,7 @@
 #include <QPushButton>
 #include <QLineEdit>
 
+
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
 
@@ -59,8 +60,33 @@ int main(int argc, char *argv[]) {
 
     QLabel* label = new QLabel(&widget);
     label->setGeometry(10, 70, 160, 40);
-    label->setText("Base calc written by MS");
-    // TODO: добавить переливание цветов, чтобы было красиво
+    label->setText(
+    "<html>"
+    "<span style='color: #FF0000;'>B</span>"
+    "<span style='color: #FF7F00;'>a</span>"
+    "<span style='color: #FFFF00;'>s</span>"
+    "<span style='color: #00FF00;'>e</span>"
+    "<span style='color: #0000FF;'> </span>"
+    "<span style='color: #007FFF;'>c</span>"
+    "<span style='color: #8B00FF;'>a</span>"
+    "<span style='color: #FF1493;'>l</span>"
+    "<span style='color: #00CED1;'>c</span>"
+    "<span style='color: #32CD32;'> </span>"
+    "<span style='color: #FF4500;'>w</span>"
+    "<span style='color: #DA70D6;'>r</span>"
+    "<span style='color: #00BFFF;'>i</span>"
+    "<span style='color: #FFD700;'>t</span>"
+    "<span style='color: #FF69B4;'>t</span>"
+    "<span style='color: #7CFC00;'>e</span>"
+    "<span style='color: #FF6347;'>n</span>"
+    "<span style='color: #4682B4;'> </span>"
+    "<span style='color: #D2691E;'>b</span>"
+    "<span style='color: #9400D3;'>y</span>"
+    "<span style='color: #008080;'> </span>"
+    "<span style='color: #DC143C;'>M</span>"
+    "<span style='color: #00FFFF;'>S</span>"
+    "</html>"
+    );
 
     widget.show();
     return app.exec();
