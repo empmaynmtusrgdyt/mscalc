@@ -2,6 +2,7 @@
 #include <QWidget>
 #include <QLabel>
 #include <QPushButton>
+#include <QLineEdit>
 
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
@@ -48,6 +49,18 @@ int main(int argc, char *argv[]) {
 
     QPushButton* btn_clear = new QPushButton("C", &widget);
     btn_clear->setGeometry(160, 70, 40, 40);
+
+    QLineEdit* display = new QLineEdit(&widget);
+    display->setGeometry(0, 0, 210, 70);
+
+    QFont font;
+    font.setPixelSize(30);
+    display->setFont(font);
+
+    QLabel* label = new QLabel(&widget);
+    label->setGeometry(10, 70, 160, 40);
+    label->setText("Base calc written by MS");
+    // TODO: добавить переливание цветов, чтобы было красиво
 
     widget.show();
     return app.exec();
