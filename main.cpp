@@ -3,6 +3,8 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QLineEdit>
+#include <QRegularExpressionValidator>
+#include <QRegularExpression>
 
 
 int main(int argc, char *argv[]) {
@@ -52,6 +54,7 @@ int main(int argc, char *argv[]) {
     btn_clear->setGeometry(160, 70, 40, 40);
 
     QLineEdit* display = new QLineEdit(&widget);
+    display->setValidator(new QRegularExpressionValidator(QRegularExpression("[0-9+\\-*/\\.]*")));
     display->setGeometry(0, 0, 210, 70);
 
     QFont font;
