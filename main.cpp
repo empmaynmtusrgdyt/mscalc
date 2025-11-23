@@ -74,8 +74,20 @@ int main(int argc, char *argv[]) {
 
     QObject::connect(btn_eq, &QPushButton::clicked, [=](){
         QString res = display->text();
-        qDebug() << res;
+        double result = processing_res(res);
+        display->clear();
+        if(result == 404.0){
+            display->setText("ERROR");
+        }
+        else{
+        QString string_result = QString::number(result);
+        display->setText(string_result);
+        }
     }); // обработчик кнопки btn_eq
+
+    QObject::connect(btn_clear, &QPushButton::clicked, [=](){
+        display->clear();
+    }); // обработчик кнопки btn_clear
 
     QFont font;
     font.setPixelSize(30);
