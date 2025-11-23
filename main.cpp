@@ -5,7 +5,7 @@
 #include <QLineEdit>
 #include <QRegularExpressionValidator>
 #include <QRegularExpression>
-#include <QDebug>
+#include <QDebug> // для отладки и вывода
 
 
 int main(int argc, char *argv[]) {
@@ -61,7 +61,12 @@ int main(int argc, char *argv[]) {
     QObject::connect(display, &QLineEdit::returnPressed, [=](){
         QString res = display->text();
         qDebug() << res;
-    });
+    }); // обработчик enter
+
+    QObject::connect(btn_eq, &QPushButton::clicked, [=](){
+        QString res = display->text();
+        qDebug() << res;
+    }); // обработчик кнопки btn_eq
 
     QFont font;
     font.setPixelSize(30);
