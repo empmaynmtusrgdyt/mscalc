@@ -7,6 +7,7 @@
 #include <QRegularExpression>
 #include <QDebug> // для отладки и вывода
 
+double processing_res(QString &res);
 
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
@@ -60,7 +61,15 @@ int main(int argc, char *argv[]) {
 
     QObject::connect(display, &QLineEdit::returnPressed, [=](){
         QString res = display->text();
-        qDebug() << res;
+        double result = processing_res(res);
+        display->clear();
+        if(result == 404.0){
+            display->setText("ERROR");
+        }
+        else{
+        QString string_result = QString::number(result);
+        display->setText(string_result);
+        }
     }); // обработчик enter
 
     QObject::connect(btn_eq, &QPushButton::clicked, [=](){
@@ -104,4 +113,42 @@ int main(int argc, char *argv[]) {
 
     widget.show();
     return app.exec();
+}
+
+double processing_res(QString &res){
+    QRegularExpression rx("(\\d+(\\.\\d+)?)([+\\-*/])(\\d+(\\.\\d+)?)");
+    QRegularExpressionMatch match = rx.match(res);
+    if(match.hasMatch()){
+        QString number_1_str = match.captured(1);
+        QString op = match.captured(3);
+        QString number_2_str = match.captured(4);
+
+        double number_1 = number_1_str.toDouble();
+        double number_2 = number_2_str.toDouble();
+
+        double result = 0.0;
+
+        if(op == "+"){
+            result = number_1 + number_2;
+            return result;
+        }
+        else if(op == "-"){
+            result = number_1 - number_2;
+            return result;
+        }
+        else if(op == "*"){
+            result = number_1 * number_2;
+            return result;
+        }
+        else if(op == "/"){
+            if(number_2 != 0.0){
+                result = number_1 / number_2;
+                return result;
+            }
+            else{
+                return 404.0;
+            }
+        }
+    }
+    return 404.0;
 }
