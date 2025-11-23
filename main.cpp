@@ -89,6 +89,22 @@ int main(int argc, char *argv[]) {
         display->clear();
     }); // обработчик кнопки btn_clear
 
+    QObject::connect(btn_0, &QPushButton::clicked, [=](){ display->setText(display->text() + "0"); });
+    QObject::connect(btn_1, &QPushButton::clicked, [=](){ display->setText(display->text() + "1"); });
+    QObject::connect(btn_2, &QPushButton::clicked, [=](){ display->setText(display->text() + "2"); });
+    QObject::connect(btn_3, &QPushButton::clicked, [=](){ display->setText(display->text() + "3"); });
+    QObject::connect(btn_4, &QPushButton::clicked, [=](){ display->setText(display->text() + "4"); });
+    QObject::connect(btn_5, &QPushButton::clicked, [=](){ display->setText(display->text() + "5"); });
+    QObject::connect(btn_6, &QPushButton::clicked, [=](){ display->setText(display->text() + "6"); });
+    QObject::connect(btn_7, &QPushButton::clicked, [=](){ display->setText(display->text() + "7"); });
+    QObject::connect(btn_8, &QPushButton::clicked, [=](){ display->setText(display->text() + "8"); });
+    QObject::connect(btn_9, &QPushButton::clicked, [=](){ display->setText(display->text() + "9"); });
+    QObject::connect(btn_plus, &QPushButton::clicked, [=](){ display->setText(display->text() + "+"); });
+    QObject::connect(btn_minus, &QPushButton::clicked, [=](){ display->setText(display->text() + "-"); });
+    QObject::connect(btn_mult, &QPushButton::clicked, [=](){ display->setText(display->text() + "*"); });
+    QObject::connect(btn_div, &QPushButton::clicked, [=](){ display->setText(display->text() + "/"); });
+    QObject::connect(btn_point, &QPushButton::clicked, [=](){ display->setText(display->text() + "."); });
+    
     QFont font;
     font.setPixelSize(30);
     display->setFont(font);
