@@ -5,6 +5,7 @@
 #include <QLineEdit>
 #include <QRegularExpressionValidator>
 #include <QRegularExpression>
+#include <QDebug>
 
 
 int main(int argc, char *argv[]) {
@@ -56,6 +57,11 @@ int main(int argc, char *argv[]) {
     QLineEdit* display = new QLineEdit(&widget);
     display->setValidator(new QRegularExpressionValidator(QRegularExpression("[0-9+\\-*/\\.]*")));
     display->setGeometry(0, 0, 210, 70);
+
+    QObject::connect(display, &QLineEdit::returnPressed, [=](){
+        QString res = display->text();
+        qDebug() << res;
+    });
 
     QFont font;
     font.setPixelSize(30);
