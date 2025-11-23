@@ -61,6 +61,10 @@ int main(int argc, char *argv[]) {
 
     QObject::connect(display, &QLineEdit::returnPressed, [=](){
         QString res = display->text();
+        QRegularExpression onlyNumber("^\\d+(\\.\\d+)?$");
+        if (onlyNumber.match(res).hasMatch()) {
+            return;
+        }
         double result = processing_res(res);
         display->clear();
         if(result == 404.0){
@@ -74,6 +78,10 @@ int main(int argc, char *argv[]) {
 
     QObject::connect(btn_eq, &QPushButton::clicked, [=](){
         QString res = display->text();
+        QRegularExpression onlyNumber("^\\d+(\\.\\d+)?$");
+        if (onlyNumber.match(res).hasMatch()) {
+            return;
+        }
         double result = processing_res(res);
         display->clear();
         if(result == 404.0){
@@ -104,7 +112,8 @@ int main(int argc, char *argv[]) {
     QObject::connect(btn_mult, &QPushButton::clicked, [=](){ display->setText(display->text() + "*"); });
     QObject::connect(btn_div, &QPushButton::clicked, [=](){ display->setText(display->text() + "/"); });
     QObject::connect(btn_point, &QPushButton::clicked, [=](){ display->setText(display->text() + "."); });
-    
+    // обработчики остальных кнопок (числа и операции)
+
     QFont font;
     font.setPixelSize(30);
     display->setFont(font);
