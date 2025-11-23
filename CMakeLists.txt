@@ -9,5 +9,5 @@ set(CMAKE_PREFIX_PATH "/opt/homebrew/opt/qt")
 
 find_package(Qt6 REQUIRED COMPONENTS Core Widgets)
 
-add_executable(TestApp main.cpp)
-target_link_libraries(TestApp Qt6::Core Qt6::Widgets)
+add_executable(MSCalcApp main.cpp)
+target_link_libraries(MSCalcApp Qt6::Core Qt6::Widgets)
